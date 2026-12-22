@@ -160,10 +160,4 @@ export function FilterBar({
           })}
         </div>
 
-        <div className="text-[11px] text-[#6B7280] font-medium">
-          Showing <span className="text-[#1F2937] font-bold">{filteredCount}</span> of {totalCount} verified scholarships
-        </div>
-      </div>
-    </div>
-  );
-}
+
