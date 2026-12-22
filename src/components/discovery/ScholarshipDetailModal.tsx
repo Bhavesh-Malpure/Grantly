@@ -244,3 +244,47 @@ export function ScholarshipDetailModal({
           </div>
         )}
 
+
+        {/* Modal Action Footer */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#EDE8E1]">
+          <button
+            onClick={() => onOpenInCopilot(scholarship)}
+            className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl border border-[#EDE8E1] bg-white px-4 py-2.5 text-xs font-bold text-[#A0282C] hover:bg-[#FCECE9] transition-all focus-visible:ring-2 focus-visible:ring-[#B8282E]"
+          >
+            <FileEdit className="h-4 w-4" />
+            <span>Open in Essay Copilot</span>
+          </button>
+
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <button
+              onClick={onClose}
+              className="flex-1 sm:flex-initial rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-4 py-2.5 text-xs font-semibold text-[#4B5563] hover:bg-white hover:text-[#1F2937] transition-colors"
+            >
+              Close
+            </button>
+            <button
+              onClick={() => onToggleTrack(scholarship)}
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[#B8282E] ${
+                isTracked
+                  ? "border border-[#F7D2CC] bg-[#FCECE9] text-[#A0282C]"
+                  : "bg-[#B8282E] text-white hover:bg-[#9E2025] shadow-crimson"
+              }`}
+            >
+              {isTracked ? (
+                <>
+                  <BookmarkCheck className="h-4 w-4 text-[#A0282C]" />
+                  <span>Tracked in Sprint</span>
+                </>
+              ) : (
+                <>
+                  <Bookmark className="h-4 w-4" />
+                  <span>Add to Application Sprint</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
