@@ -65,3 +65,22 @@ export function ScholarshipCard({
           <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
             {scholarship.provider}
           </p>
+          <h3
+            id={`scholarship-title-${scholarship.id}`}
+            onClick={() => onOpenDetails(scholarship)}
+            className="mt-1 text-base font-bold text-[#1F2937] group-hover:text-[#A0282C] transition-colors leading-snug cursor-pointer"
+          >
+            {scholarship.title}
+          </h3>
+        </div>
+
+        {/* Value and Deadline stats */}
+        <div className="mt-4 flex items-baseline justify-between border-y border-[#EDE8E1] py-3 bg-[#FAF8F5]/60 -mx-5 px-5">
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
+              Award Value
+            </span>
+            <div className="text-xl font-extrabold text-[#A0282C] tracking-tight">
+              {formatCurrency(scholarship.amount)}
+            </div>
+          </div>
