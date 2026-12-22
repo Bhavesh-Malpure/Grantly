@@ -99,3 +99,53 @@ export function FinancialAidLedger({
         </div>
 
 
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
+            Institutional Aid Secured
+          </span>
+          <div className="mt-1 text-2xl font-black text-[#156536]">
+            {formatCurrency(institutionalAid)}
+          </div>
+          <span className="text-[11px] text-[#156536] font-semibold">Pell Grant & University Merit</span>
+        </div>
+
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
+            Grantly Pipeline Potential
+          </span>
+          <div className="mt-1 text-2xl font-black text-[#A0282C]">
+            {formatCurrency(inFlightAmount)}
+          </div>
+          <span className="text-[11px] text-[#6B7280]">
+            {inFlightApps.length} grants actively in drafting/review
+          </span>
+        </div>
+
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
+            Remaining Tuition Gap
+          </span>
+          <div className={`mt-1 text-2xl font-black ${baselineRemaining > 0 ? "text-[#854D0E]" : "text-[#156536]"}`}>
+            {formatCurrency(baselineRemaining)}
+          </div>
+          <span className="text-[11px] text-[#6B7280]">Unmet need before pending awards</span>
+        </div>
+      </div>
+
+      {/* Visual Stacked Progress Bar */}
+      <div className="rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#1F2937]">
+            Funding Coverage Progress
+          </h3>
+          <span className="text-xs font-extrabold text-[#A0282C]">
+            {fundedPercent}% Funded ({formatCurrency(totalSimulatedAid)} / {formatCurrency(totalTuition)})
+          </span>
+        </div>
+
+        <div className="mt-3.5 h-4 w-full overflow-hidden rounded-full bg-[#FAF8F5] border border-[#EDE8E1] flex">
+          {/* Institutional Aid Portion */}
+          <div
+            className="h-full bg-[#156536] transition-all duration-500"
+            style={{ width: `${(institutionalAid / totalTuition) * 100}%` }}
+            title={`Institutional Aid: ${formatCurrency(institutionalAid)}`}
