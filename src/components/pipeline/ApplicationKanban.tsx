@@ -48,3 +48,54 @@ export function ApplicationKanban({
     return applications.filter((app) => app.stage === stage);
   };
 
+
+  const totalPipelineValue = applications.reduce((sum, app) => {
+    const sch = scholarships.find((s) => s.id === app.scholarshipId);
+    return sum + (sch ? sch.amount : 0);
+  }, 0);
+
+  const awardedValue = applications
+    .filter((app) => app.stage === "awarded")
+    .reduce((sum, app) => {
+      const sch = scholarships.find((s) => s.id === app.scholarshipId);
+      return sum + (sch ? sch.amount : 0);
+    }, 0);
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Top Pipeline Stats Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 shadow-card">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Active Applications</span>
+          <div className="mt-1 text-2xl font-black text-[#1F2937]">{applications.length} Grants</div>
+          <span className="text-[11px] text-[#6B7280]">across 5 sprint stages</span>
+        </div>
+
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 shadow-card">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Sprint Pipeline Value</span>
+          <div className="mt-1 text-2xl font-black text-[#A0282C]">{formatCurrency(totalPipelineValue)}</div>
+          <span className="text-[11px] text-[#6B7280]">Total potential funding</span>
+        </div>
+
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 shadow-card">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Awarded Aid</span>
+          <div className="mt-1 text-2xl font-black text-[#156536]">{formatCurrency(awardedValue)}</div>
+          <span className="text-[11px] text-[#156536] font-semibold">Locked educational capital</span>
+        </div>
+
+        <div className="rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 shadow-card flex flex-col justify-between">
+          <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Sprint Action</span>
+          <button
+            onClick={onNavigateToDiscover}
+            className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-[#B8282E] px-3 py-2 text-xs font-bold text-white hover:bg-[#9E2025] transition-colors shadow-crimson"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Discover More Grants</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Empty State if no applications */}
+      {applications.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-[#EDE8E1] bg-white p-12 text-center shadow-card">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCECE9] text-[#A0282C]">
