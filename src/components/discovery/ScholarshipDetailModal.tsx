@@ -169,3 +169,29 @@ export function ScholarshipDetailModal({
                         </div>
                       </div>
                     </div>
+
+                    <span
+                      className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold uppercase ${
+                        isMatched
+                          ? "bg-[#E7F5ED] text-[#156536] border border-[#C3E6D1]"
+                          : isGap
+                          ? "bg-[#FAF3D8] text-[#854D0E] border border-[#F5E6AC]"
+                          : "bg-[#F3F4F6] text-[#4B5563] border border-[#E5E7EB]"
+                      }`}
+                    >
+                      {isMatched ? "Met" : isGap ? "Action Needed" : "Optional"}
+                    </span>
+                  </div>
+
+                  {criterion.tip && (
+                    <div className="mt-2.5 rounded-lg bg-white p-2.5 text-[11px] text-[#374151] border border-[#F7D2CC]">
+                      <strong className="text-[#A0282C]">Pro Tip: </strong>
+                      {criterion.tip}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
