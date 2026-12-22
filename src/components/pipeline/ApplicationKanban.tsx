@@ -99,3 +99,53 @@ export function ApplicationKanban({
       {applications.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-[#EDE8E1] bg-white p-12 text-center shadow-card">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCECE9] text-[#A0282C]">
+            <Sparkles className="h-7 w-7" />
+          </div>
+          <h3 className="mt-4 text-lg font-bold text-[#1F2937]">Your Application Sprint is Empty</h3>
+          <p className="mt-1.5 max-w-md mx-auto text-xs text-[#6B7280] leading-relaxed">
+            Discover verified scholarships tailored to your GPA, major, and background, then click
+            &ldquo;Track in Sprint&rdquo; to organize your deadlines, tasks, and essay drafts.
+          </p>
+          <button
+            onClick={onNavigateToDiscover}
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#B8282E] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#9E2025] transition-all shadow-crimson"
+          >
+            <span>Browse Matched Scholarships</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      ) : (
+        /* Kanban Columns */
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 overflow-x-auto pb-4">
+          {STAGES.map((stage) => {
+            const stageApps = getAppsForStage(stage.id);
+            return (
+              <div
+                key={stage.id}
+                className="flex flex-col rounded-2xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5 min-w-[260px]"
+              >
+                {/* Column Header */}
+                <div className="flex items-center justify-between border-b border-[#EDE8E1] pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-[#1F2937]">{stage.label}</span>
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${stage.badge}`}>
+                      {stageApps.length}
+                    </span>
+                  </div>
+                  {stage.id === "awarded" && (
+                    <Award className="h-4 w-4 text-[#156536]" />
+                  )}
+                </div>
+                <p className="mt-1 text-[10px] text-[#6B7280]">{stage.desc}</p>
+
+                {/* Cards List */}
+                <div className="mt-3 flex flex-col gap-3 flex-1">
+                  {stageApps.map((app) => {
+                    const sch = scholarships.find((s) => s.id === app.scholarshipId);
+                    if (!sch) return null;
+
+                    const deadlineInfo = getDaysRemainingLabel(sch.deadlineDays);
+                    const completedTasks = app.checklist.filter((c) => c.completed).length;
+                    const totalTasks = app.checklist.length;
+                    const taskPct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
