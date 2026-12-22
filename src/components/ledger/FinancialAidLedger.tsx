@@ -248,3 +248,53 @@ export function FinancialAidLedger({
                 }`}
               >
                 <div className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={simulateWinHorizon}
+                    onChange={(e) => setSimulateWinHorizon(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#EDE8E1] text-[#B8282E] focus:ring-[#B8282E] cursor-pointer"
+                  />
+                  <div>
+                    <h4 className="text-xs font-bold text-[#1F2937]">
+                      Win Horizon First-Gen Pioneer Grant
+                    </h4>
+                    <span className="text-[11px] text-[#6B7280]">92% match • In Review stage</span>
+                  </div>
+                </div>
+                <span className="text-xs font-black text-[#A0282C]">+$8,500</span>
+              </label>
+            </div>
+          </div>
+
+          <div className="mt-5 pt-3 border-t border-[#EDE8E1] flex items-center justify-between">
+            <span className="text-xs text-[#6B7280] font-medium">
+              Total Simulated Additional Grant Aid:
+            </span>
+            <span className="text-sm font-black text-[#A0282C]">
+              {formatCurrency(simulatedAdditional)}
+            </span>
+          </div>
+        </div>
+
+        {/* Right: Impact & Debt Avoidance projection */}
+        <div className="flex flex-col justify-between rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
+          <div>
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-[#156536]" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#1F2937]">
+                Debt Elimination & Financial Runway
+              </h3>
+            </div>
+
+            <div className="mt-4 rounded-xl border border-[#C3E6D1] bg-[#E7F5ED] p-4">
+              <span className="text-[10px] uppercase tracking-wider text-[#156536] font-bold">
+                Projected Loan Principal & Interest Avoided
+              </span>
+              <div className="mt-1 text-2xl font-black text-[#156536]">
+                {formatCurrency(debtSaved)}
+              </div>
+              <p className="mt-1 text-[11px] text-[#156536]/80 leading-relaxed font-medium">
+                Calculated on standard 10-year repayment (6.53% APR). Winning these simulated awards
+                completely relieves you from private student loans this academic year.
+              </p>
+            </div>
