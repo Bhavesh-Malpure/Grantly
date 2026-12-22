@@ -225,3 +225,22 @@ export function ScholarshipDetailModal({
             </div>
           </div>
         </div>
+
+                {/* Section 3: Essay Prompts */}
+        {scholarship.requirements.essayPrompts.length > 0 && (
+          <div className="mt-6 rounded-2xl border border-[#F7D2CC] bg-[#FCECE9]/40 p-4">
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#A0282C] flex items-center gap-1.5">
+                <FileEdit className="h-4 w-4 text-[#A0282C]" />
+                <span>Scholarship Prompt (Ready for Copilot)</span>
+              </h4>
+              <span className="text-[11px] text-[#6B7280] font-medium">
+                Target: {scholarship.requirements.minWords}–{scholarship.requirements.maxWords} words
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-[#1F2937] italic leading-relaxed bg-white p-3.5 rounded-xl border border-[#EDE8E1]">
+              &ldquo;{scholarship.requirements.essayPrompts[0]}&rdquo;
+            </p>
+          </div>
+        )}
+
