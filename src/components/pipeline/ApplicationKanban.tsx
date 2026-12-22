@@ -149,3 +149,53 @@ export function ApplicationKanban({
                     const totalTasks = app.checklist.length;
                     const taskPct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
+                    const stageIndex = STAGES.findIndex((s) => s.id === stage.id);
+                    const canMovePrev = stageIndex > 0;
+                    const canMoveNext = stageIndex < STAGES.length - 1;
+
+                    return (
+                      <div
+                        key={app.id}
+                        className="group flex flex-col justify-between rounded-xl border border-[#EDE8E1] bg-white p-3.5 transition-all hover:border-[#F7D2CC] hover:shadow-card shadow-xs"
+                      >
+                        <div>
+                          {/* Card top */}
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280] truncate max-w-[130px]">
+                              {sch.provider}
+                            </span>
+                            <span className="text-xs font-black text-[#A0282C]">
+                              {formatCurrency(sch.amount)}
+                            </span>
+                          </div>
+
+                          <h4
+                            onClick={() => onOpenDetails(sch)}
+                            className="mt-1 text-xs font-bold text-[#1F2937] hover:text-[#A0282C] cursor-pointer line-clamp-2 transition-colors"
+                          >
+                            {sch.title}
+                          </h4>
+
+                          {/* Deadline indicator */}
+                          <div className="mt-2 flex items-center gap-1.5 text-[10px]">
+                            <Clock className={`h-3 w-3 ${deadlineInfo.urgent ? "text-[#B8282E]" : "text-[#6B7280]"}`} />
+                            <span className={`font-semibold ${deadlineInfo.urgent ? "text-[#B8282E]" : "text-[#6B7280]"}`}>
+                              {deadlineInfo.text}
+                            </span>
+                          </div>
+
+                          {/* Checklist preview */}
+                          {totalTasks > 0 && (
+                            <div className="mt-3 rounded-lg bg-[#FAF8F5] p-2.5 border border-[#EDE8E1]">
+                              <div className="flex items-center justify-between text-[10px]">
+                                <span className="text-[#6B7280] font-medium">Milestones</span>
+                                <span className="font-bold text-[#1F2937]">
+                                  {completedTasks}/{totalTasks} ({taskPct}%)
+                                </span>
+                              </div>
+                              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EDE8E1]">
+                                <div
+                                  className="h-full bg-[#B8282E] transition-all duration-300"
+                                  style={{ width: `${taskPct}%` }}
+                                />
+                              </div>
