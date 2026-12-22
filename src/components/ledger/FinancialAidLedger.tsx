@@ -298,3 +298,30 @@ export function FinancialAidLedger({
                 completely relieves you from private student loans this academic year.
               </p>
             </div>
+
+            <div className="mt-4 rounded-xl bg-[#FAF8F5] p-4 border border-[#EDE8E1]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#6B7280] font-medium">Projected Net Tuition Gap:</span>
+                <span className={`font-bold ${simulatedRemaining === 0 ? "text-[#156536]" : "text-[#854D0E]"}`}>
+                  {simulatedRemaining === 0 ? "$0 (Fully Covered!)" : formatCurrency(simulatedRemaining)}
+                </span>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-xs">
+                <span className="text-[#6B7280] font-medium">Total Educational Security:</span>
+                <span className="font-bold text-[#A0282C]">{fundedPercent}% of Annual Cost</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={onNavigateToSprint}
+            className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#FAF8F5] px-4 py-2.5 text-xs font-bold text-[#A0282C] hover:bg-[#FCECE9] transition-colors border border-[#EDE8E1]"
+          >
+            <span>Review Applications in Sprint Kanban</span>
+            <ArrowUpRight className="h-4 w-4 text-[#A0282C]" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
