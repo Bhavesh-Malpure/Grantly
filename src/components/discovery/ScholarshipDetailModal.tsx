@@ -195,3 +195,33 @@ export function ScholarshipDetailModal({
           </div>
         </div>
 
+        {/* Section 2: Application Packet Blueprint */}
+        <div className="mt-6">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-[#1F2937] flex items-center gap-2">
+            <FileText className="h-4 w-4 text-[#A0282C]" />
+            <span>Required Application Deliverables</span>
+          </h3>
+
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
+              <span className="text-[10px] uppercase font-bold text-[#6B7280]">Transcripts</span>
+              <p className="mt-0.5 text-xs font-bold text-[#1F2937]">
+                {scholarship.requirements.transcriptsRequired ? "Official University .PDF" : "Not Required"}
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
+              <span className="text-[10px] uppercase font-bold text-[#6B7280]">Faculty Recommendations</span>
+              <p className="mt-0.5 text-xs font-bold text-[#1F2937]">
+                {scholarship.requirements.lettersOfRecommendation > 0
+                  ? `${scholarship.requirements.lettersOfRecommendation} Endorsement Letters`
+                  : "None Required"}
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
+              <span className="text-[10px] uppercase font-bold text-[#6B7280]">Essays</span>
+              <p className="mt-0.5 text-xs font-bold text-[#1F2937]">
+                {scholarship.requirements.essayCount} Prompt ({scholarship.requirements.minWords}–{scholarship.requirements.maxWords} words)
+              </p>
+            </div>
+          </div>
+        </div>
