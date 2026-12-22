@@ -29,8 +29,6 @@ export function ScholarshipCard({
   const matchTheme = getMatchScoreTheme(scholarship.matchScore);
   const deadlineInfo = getDaysRemainingLabel(scholarship.deadlineDays);
 
-
-  
   return (
     <article
       className="group relative flex flex-col justify-between rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-[#F7D2CC] hover:shadow-card-hover"
@@ -50,7 +48,7 @@ export function ScholarshipCard({
             )}
           </div>
 
-                    {/* Match Score Badge */}
+          {/* Match Score Badge */}
           <div
             className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold border ${matchTheme.badgeBg}`}
             title={`Algorithmic match score: ${scholarship.matchScore}%`}
@@ -85,7 +83,6 @@ export function ScholarshipCard({
             </div>
           </div>
 
-          
           <div className="text-right">
             <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
               Deadline
@@ -115,7 +112,7 @@ export function ScholarshipCard({
         </div>
       </div>
 
-            {/* Footer action buttons */}
+      {/* Footer action buttons */}
       <div className="mt-5 flex items-center gap-2 pt-2 border-t border-[#EDE8E1]">
         <button
           onClick={() => onOpenDetails(scholarship)}
