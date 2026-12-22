@@ -137,3 +137,33 @@ export function FilterBar({
         </div>
       </div>
 
+
+      {/* Category Pills & Count indicator */}
+      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#EDE8E1]">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {CATEGORIES.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => onCategoryChange(cat)}
+                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                  isSelected
+                    ? "bg-[#B8282E] text-white shadow-sm"
+                    : "border border-[#EDE8E1] bg-[#FAF8F5] text-[#4B5563] hover:border-[#F7D2CC] hover:bg-[#FCECE9] hover:text-[#A0282C]"
+                }`}
+                aria-pressed={isSelected}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="text-[11px] text-[#6B7280] font-medium">
+          Showing <span className="text-[#1F2937] font-bold">{filteredCount}</span> of {totalCount} verified scholarships
+        </div>
+      </div>
+    </div>
+  );
+}
