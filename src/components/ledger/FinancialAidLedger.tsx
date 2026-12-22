@@ -149,3 +149,53 @@ export function FinancialAidLedger({
             className="h-full bg-[#156536] transition-all duration-500"
             style={{ width: `${(institutionalAid / totalTuition) * 100}%` }}
             title={`Institutional Aid: ${formatCurrency(institutionalAid)}`}
+          />
+          {/* Actual Awarded Portion */}
+          {actualAwardedAmount > 0 && (
+            <div
+              className="h-full bg-[#B8282E] transition-all duration-500"
+              style={{ width: `${(actualAwardedAmount / totalTuition) * 100}%` }}
+              title={`Grantly Awarded: ${formatCurrency(actualAwardedAmount)}`}
+            />
+          )}
+          {/* Simulated Additional Portion */}
+          {simulatedAdditional > 0 && (
+            <div
+              className="h-full bg-[#F7D2CC] border-r border-[#A0282C] transition-all duration-500"
+              style={{ width: `${(simulatedAdditional / totalTuition) * 100}%` }}
+              title={`Simulated Potential: ${formatCurrency(simulatedAdditional)}`}
+            />
+          )}
+        </div>
+
+        <div className="mt-3.5 flex flex-wrap items-center gap-4 text-xs">
+          <div className="flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-[#156536]" />
+            <span className="text-[#374151] font-medium">
+              Institutional Aid ({formatCurrency(institutionalAid)})
+            </span>
+          </div>
+          {actualAwardedAmount > 0 && (
+            <div className="flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-full bg-[#B8282E]" />
+              <span className="text-[#374151] font-medium">
+                Awarded Grants ({formatCurrency(actualAwardedAmount)})
+              </span>
+            </div>
+          )}
+          {simulatedAdditional > 0 && (
+            <div className="flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-full bg-[#F7D2CC] border border-[#A0282C]" />
+              <span className="text-[#A0282C] font-bold">
+                Simulated Win ({formatCurrency(simulatedAdditional)})
+              </span>
+            </div>
+          )}
+          <div className="flex items-center gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-[#E5E7EB]" />
+            <span className="text-[#6B7280]">
+              Remaining Gap ({formatCurrency(simulatedRemaining)})
+            </span>
+          </div>
+        </div>
+      </div>
