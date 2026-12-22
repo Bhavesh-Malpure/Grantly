@@ -122,3 +122,50 @@ export function ScholarshipDetailModal({
             <span className="text-[10px] text-[#6B7280]">Annual cohort</span>
           </div>
         </div>
+        {/* Section 1: Algorithmic Match Breakdown & Eligibility Matrix */}
+        <div className="mt-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#1F2937] flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#A0282C]" />
+              <span>Eligibility & Match Matrix (Transparency View)</span>
+            </h3>
+            <span className="text-xs text-[#A0282C] font-semibold">Verified from your student profile</span>
+          </div>
+
+          <div className="mt-3 space-y-2.5">
+            {scholarship.matchCriteria.map((criterion) => {
+              const isMatched = criterion.status === "matched";
+              const isGap = criterion.status === "gap";
+
+              return (
+                <div
+                  key={criterion.id}
+                  className={`rounded-xl border p-3.5 transition-colors ${
+                    isMatched
+                      ? "border-[#C3E6D1] bg-[#E7F5ED]/50"
+                      : isGap
+                      ? "border-[#F5E6AC] bg-[#FAF3D8]/60"
+                      : "border-[#EDE8E1] bg-[#FAF8F5]"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2.5">
+                      {isMatched ? (
+                        <CheckCircle2 className="h-4 w-4 text-[#156536] mt-0.5 shrink-0" />
+                      ) : isGap ? (
+                        <AlertTriangle className="h-4 w-4 text-[#854D0E] mt-0.5 shrink-0" />
+                      ) : (
+                        <HelpCircle className="h-4 w-4 text-[#6B7280] mt-0.5 shrink-0" />
+                      )}
+                      <div>
+                        <h4 className="text-xs font-bold text-[#1F2937]">{criterion.label}</h4>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                          <span className="text-[#6B7280]">
+                            Required: <strong className="text-[#1F2937]">{criterion.requiredValue}</strong>
+                          </span>
+                          <span className="text-[#6B7280]">
+                            Your Profile: <strong className={isMatched ? "text-[#156536]" : isGap ? "text-[#854D0E]" : "text-[#1F2937]"}>{criterion.studentValue}</strong>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
