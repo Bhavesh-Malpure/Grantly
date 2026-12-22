@@ -199,3 +199,52 @@ export function FinancialAidLedger({
           </div>
         </div>
       </div>
+      {/* Interactive Scenario Simulator */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Left: What-If Toggles */}
+        <div className="flex flex-col justify-between rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
+          <div>
+            <div className="flex items-center gap-2">
+              <Sliders className="h-4 w-4 text-[#A0282C]" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#1F2937]">
+                What-If Scenario Simulator
+              </h3>
+            </div>
+            <p className="mt-1 text-xs text-[#6B7280] leading-relaxed">
+              Toggle specific in-progress scholarships to project how winning them collapses your
+              tuition gap and eliminates high-interest student borrowing.
+            </p>
+
+            <div className="mt-4 space-y-3">
+              <label
+                className={`flex items-center justify-between rounded-xl border p-3.5 cursor-pointer transition-all ${
+                  simulateWinApex
+                    ? "border-[#F7D2CC] bg-[#FCECE9]"
+                    : "border-[#EDE8E1] bg-[#FAF8F5]"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={simulateWinApex}
+                    onChange={(e) => setSimulateWinApex(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#EDE8E1] text-[#B8282E] focus:ring-[#B8282E] cursor-pointer"
+                  />
+                  <div>
+                    <h4 className="text-xs font-bold text-[#1F2937]">
+                      Win Apex NextGen Computing Fellowship
+                    </h4>
+                    <span className="text-[11px] text-[#6B7280]">96% match • In Drafting stage</span>
+                  </div>
+                </div>
+                <span className="text-xs font-black text-[#A0282C]">+$12,000</span>
+              </label>
+
+              <label
+                className={`flex items-center justify-between rounded-xl border p-3.5 cursor-pointer transition-all ${
+                  simulateWinHorizon
+                    ? "border-[#F7D2CC] bg-[#FCECE9]"
+                    : "border-[#EDE8E1] bg-[#FAF8F5]"
+                }`}
+              >
+                <div className="flex items-center gap-3">
