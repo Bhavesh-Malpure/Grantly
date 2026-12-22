@@ -114,3 +114,40 @@ export function ScholarshipCard({
           </ul>
         </div>
       </div>
+
+            {/* Footer action buttons */}
+      <div className="mt-5 flex items-center gap-2 pt-2 border-t border-[#EDE8E1]">
+        <button
+          onClick={() => onOpenDetails(scholarship)}
+          className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-[#EDE8E1] bg-white px-3 py-2 text-xs font-semibold text-[#374151] transition-all hover:border-[#A0282C]/50 hover:bg-[#FAF8F5] hover:text-[#A0282C] focus-visible:ring-2 focus-visible:ring-[#B8282E]"
+          aria-label={`Inspect eligibility criteria for ${scholarship.title}`}
+        >
+          <span>Inspect Criteria</span>
+          <ChevronRight className="h-3.5 w-3.5 text-[#6B7280] group-hover:text-[#A0282C]" />
+        </button>
+
+        <button
+          onClick={() => onToggleTrack(scholarship)}
+          className={`flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[#B8282E] ${
+            isTracked
+              ? "bg-[#FCECE9] text-[#A0282C] border border-[#F7D2CC]"
+              : "bg-[#B8282E] text-white hover:bg-[#9E2025] shadow-crimson"
+          }`}
+          aria-label={isTracked ? `Tracked in Sprint: ${scholarship.title}` : `Add ${scholarship.title} to Sprint`}
+        >
+          {isTracked ? (
+            <>
+              <BookmarkCheck className="h-3.5 w-3.5 text-[#A0282C]" />
+              <span>In Sprint</span>
+            </>
+          ) : (
+            <>
+              <Bookmark className="h-3.5 w-3.5" />
+              <span>Track in Sprint</span>
+            </>
+          )}
+        </button>
+      </div>
+    </article>
+  );
+}
