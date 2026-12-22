@@ -44,3 +44,53 @@ export function ScholarshipDetailModal({
   }, [isOpen, onClose]);
 
   if (!isOpen || !scholarship) return null;
+  const matchTheme = getMatchScoreTheme(scholarship.matchScore);
+  const deadlineInfo = getDaysRemainingLabel(scholarship.deadlineDays);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-scholarship-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/40 backdrop-blur-sm animate-in fade-in"
+    >
+      <div
+        className="relative w-full max-w-3xl rounded-3xl border border-[#EDE8E1] bg-white p-6 sm:p-8 shadow-modal max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute right-5 top-5 rounded-full p-2 text-[#6B7280] hover:bg-[#FAF8F5] hover:text-[#1F2937] transition-colors focus-visible:ring-2 focus-visible:ring-[#B8282E]"
+          aria-label="Close dialog"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        {/* Top Header */}
+        <div className="flex flex-wrap items-center gap-2 pr-10">
+          <span className="rounded-lg bg-[#FAF8F5] px-2.5 py-1 text-xs font-semibold text-[#4B5563] border border-[#EDE8E1]">
+            {scholarship.category}
+          </span>
+          <div className={`flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-bold border ${matchTheme.badgeBg}`}>
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>{scholarship.matchScore}% Match Index</span>
+          </div>
+          {scholarship.renewable && (
+            <span className="rounded-lg bg-[#E7F5ED] px-2.5 py-1 text-xs font-bold text-[#156536] border border-[#C3E6D1]">
+              Renewable Annually
+            </span>
+          )}
+        </div>
+
+        <div className="mt-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#A0282C]">
+            {scholarship.provider}
+          </p>
+          <h2
+            id="modal-scholarship-title"
+            className="mt-1 text-xl sm:text-2xl font-extrabold text-[#1F2937]"
+          >
+            {scholarship.title}
+          </h2>
+        </div>
