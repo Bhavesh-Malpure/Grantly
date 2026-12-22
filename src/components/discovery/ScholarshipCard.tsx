@@ -84,3 +84,33 @@ export function ScholarshipCard({
               {formatCurrency(scholarship.amount)}
             </div>
           </div>
+
+          
+          <div className="text-right">
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
+              Deadline
+            </span>
+            <div
+              className={`flex items-center justify-end gap-1 text-xs font-bold mt-0.5 px-2 py-0.5 rounded-md border ${deadlineInfo.badgeClass}`}
+            >
+              <Clock className="h-3.5 w-3.5" />
+              <span>{deadlineInfo.text}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Transparent Match Reason preview */}
+        <div className="mt-3.5 rounded-xl bg-[#FAF8F5] p-3 border border-[#EDE8E1]">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#A0282C]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#A0282C] shrink-0" />
+            <span>Transparent Match Signals:</span>
+          </div>
+          <ul className="mt-1.5 space-y-1 text-[11px] text-[#4B5563] pl-4 list-disc font-medium">
+            {scholarship.matchReasons.slice(0, 2).map((reason, idx) => (
+              <li key={idx} className="leading-tight">
+                {reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
