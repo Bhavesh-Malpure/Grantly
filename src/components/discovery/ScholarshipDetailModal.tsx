@@ -94,3 +94,31 @@ export function ScholarshipDetailModal({
             {scholarship.title}
           </h2>
         </div>
+        {/* Financial and Timeline Overview Bar */}
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-2xl border border-[#EDE8E1] bg-[#FAF8F5] p-4">
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Award Amount</span>
+            <div className="text-xl font-black text-[#A0282C]">{scholarship.amountFormatted}</div>
+          </div>
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Deadline</span>
+            <div className={`text-sm font-bold mt-0.5 ${deadlineInfo.urgent ? "text-[#B8282E]" : "text-[#1F2937]"}`}>
+              {scholarship.deadline}
+            </div>
+            <span className="text-[10px] text-[#6B7280]">({deadlineInfo.text})</span>
+          </div>
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Complexity</span>
+            <div className="text-sm font-bold text-[#1F2937] mt-0.5">
+              {scholarship.complexity} Effort
+            </div>
+            <span className="text-[10px] text-[#6B7280]">~{scholarship.estimatedHours} hrs to finish</span>
+          </div>
+          <div>
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Recipients</span>
+            <div className="text-sm font-bold text-[#1F2937] mt-0.5">
+              {scholarship.annualRecipients} Scholars
+            </div>
+            <span className="text-[10px] text-[#6B7280]">Annual cohort</span>
+          </div>
+        </div>
