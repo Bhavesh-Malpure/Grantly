@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -49,7 +48,8 @@ export function FinancialAidLedger({
 
   const totalTuition = student.totalTuitionAnnual;
   const institutionalAid = student.existingInstitutionalAid;
-    const baselineRemaining = Math.max(0, totalTuition - institutionalAid - actualAwardedAmount);
+  
+  const baselineRemaining = Math.max(0, totalTuition - institutionalAid - actualAwardedAmount);
   const simulatedRemaining = Math.max(
     0,
     totalTuition - institutionalAid - actualAwardedAmount - simulatedAdditional
@@ -97,7 +97,6 @@ export function FinancialAidLedger({
           </div>
           <span className="text-[11px] text-[#6B7280]">Billed by {student.university}</span>
         </div>
-
 
         <div className="rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card">
           <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">
@@ -199,6 +198,7 @@ export function FinancialAidLedger({
           </div>
         </div>
       </div>
+
       {/* Interactive Scenario Simulator */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: What-If Toggles */}
