@@ -49,3 +49,19 @@ export function ScholarshipCard({
               </span>
             )}
           </div>
+
+                    {/* Match Score Badge */}
+          <div
+            className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold border ${matchTheme.badgeBg}`}
+            title={`Algorithmic match score: ${scholarship.matchScore}%`}
+          >
+            <Sparkles className="h-3 w-3" />
+            <span>{scholarship.matchScore}% Match</span>
+          </div>
+        </div>
+
+        {/* Title & Provider */}
+        <div className="mt-3.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            {scholarship.provider}
+          </p>
