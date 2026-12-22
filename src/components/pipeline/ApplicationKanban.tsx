@@ -249,3 +249,47 @@ export function ApplicationKanban({
                                 aria-label="Move application to previous stage"
                                 title="Move back"
                               >
+                                <ArrowLeft className="h-3 w-3" />
+                              </button>
+                            )}
+
+                            {canMoveNext && (
+                              <button
+                                onClick={() => onUpdateStage(app.id, STAGES[stageIndex + 1].id)}
+                                className="flex items-center gap-1 rounded-lg bg-[#B8282E] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#9E2025] transition-colors shadow-xs"
+                                aria-label="Advance application to next stage"
+                                title="Advance stage"
+                              >
+                                <span>Next</span>
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                            )}
+
+                            <button
+                              onClick={() => onDeleteApplication(app.id)}
+                              className="rounded-lg p-1 text-[#9CA3AF] hover:text-[#B8282E] hover:bg-[#FDF2F2] transition-colors"
+                              aria-label="Remove from Sprint"
+                              title="Remove from Sprint"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {stageApps.length === 0 && (
+                    <div className="rounded-xl border border-dashed border-[#EDE8E1] p-4 text-center text-[11px] text-[#9CA3AF]">
+                      No grants in {stage.label.toLowerCase()}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
