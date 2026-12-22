@@ -28,3 +28,24 @@ export function ScholarshipCard({
 }: ScholarshipCardProps) {
   const matchTheme = getMatchScoreTheme(scholarship.matchScore);
   const deadlineInfo = getDaysRemainingLabel(scholarship.deadlineDays);
+
+
+  
+  return (
+    <article
+      className="group relative flex flex-col justify-between rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-[#F7D2CC] hover:shadow-card-hover"
+      aria-labelledby={`scholarship-title-${scholarship.id}`}
+    >
+      <div>
+        {/* Header row: Category & Match pill */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="rounded-lg bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-semibold text-[#4B5563] border border-[#EDE8E1]">
+              {scholarship.category}
+            </span>
+            {scholarship.renewable && (
+              <span className="rounded-lg bg-[#E7F5ED] px-2.5 py-0.5 text-[11px] font-bold text-[#156536] border border-[#C3E6D1]">
+                Renewable
+              </span>
+            )}
+          </div>
