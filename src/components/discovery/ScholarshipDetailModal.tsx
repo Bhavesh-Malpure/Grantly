@@ -44,6 +44,7 @@ export function ScholarshipDetailModal({
   }, [isOpen, onClose]);
 
   if (!isOpen || !scholarship) return null;
+
   const matchTheme = getMatchScoreTheme(scholarship.matchScore);
   const deadlineInfo = getDaysRemainingLabel(scholarship.deadlineDays);
 
@@ -94,6 +95,7 @@ export function ScholarshipDetailModal({
             {scholarship.title}
           </h2>
         </div>
+
         {/* Financial and Timeline Overview Bar */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 rounded-2xl border border-[#EDE8E1] bg-[#FAF8F5] p-4">
           <div>
@@ -122,6 +124,7 @@ export function ScholarshipDetailModal({
             <span className="text-[10px] text-[#6B7280]">Annual cohort</span>
           </div>
         </div>
+
         {/* Section 1: Algorithmic Match Breakdown & Eligibility Matrix */}
         <div className="mt-6">
           <div className="flex items-center justify-between">
@@ -226,7 +229,7 @@ export function ScholarshipDetailModal({
           </div>
         </div>
 
-                {/* Section 3: Essay Prompts */}
+        {/* Section 3: Essay Prompts */}
         {scholarship.requirements.essayPrompts.length > 0 && (
           <div className="mt-6 rounded-2xl border border-[#F7D2CC] bg-[#FCECE9]/40 p-4">
             <div className="flex items-center justify-between">
@@ -243,7 +246,6 @@ export function ScholarshipDetailModal({
             </p>
           </div>
         )}
-
 
         {/* Modal Action Footer */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#EDE8E1]">
