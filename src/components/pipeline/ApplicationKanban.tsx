@@ -199,3 +199,53 @@ export function ApplicationKanban({
                                   style={{ width: `${taskPct}%` }}
                                 />
                               </div>
+
+                              {/* Interactive mini-checklist */}
+                              <div className="mt-2.5 space-y-1.5">
+                                {app.checklist.slice(0, 3).map((item) => (
+                                  <label
+                                    key={item.id}
+                                    className="flex items-center gap-2 text-[10px] text-[#374151] cursor-pointer hover:text-[#1F2937]"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={item.completed}
+                                      onChange={() => onToggleChecklist(app.id, item.id)}
+                                      className="rounded border-[#EDE8E1] text-[#B8282E] focus:ring-[#B8282E] cursor-pointer h-3 w-3"
+                                    />
+                                    <span className={`truncate font-medium ${item.completed ? "line-through text-[#9CA3AF]" : ""}`}>
+                                      {item.title}
+                                    </span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Notes snippet */}
+                          {app.notes && (
+                            <p className="mt-2 text-[10px] text-[#6B7280] italic line-clamp-2">
+                              &ldquo;{app.notes}&rdquo;
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Card bottom stage advancement controls */}
+                        <div className="mt-3.5 pt-2 border-t border-[#EDE8E1] flex items-center justify-between gap-1">
+                          <button
+                            onClick={() => onOpenCopilot(sch)}
+                            className="flex items-center gap-1 rounded-lg bg-[#FCECE9] px-2 py-1 text-[10px] font-bold text-[#A0282C] hover:bg-[#F7D2CC] transition-colors"
+                            title="Open Essay Copilot for this grant"
+                          >
+                            <FileEdit className="h-3 w-3" />
+                            <span>Copilot</span>
+                          </button>
+
+                          <div className="flex items-center gap-1">
+                            {canMovePrev && (
+                              <button
+                                onClick={() => onUpdateStage(app.id, STAGES[stageIndex - 1].id)}
+                                className="rounded-lg p-1 text-[#6B7280] hover:bg-[#FAF8F5] hover:text-[#1F2937] transition-colors"
+                                aria-label="Move application to previous stage"
+                                title="Move back"
+                              >
