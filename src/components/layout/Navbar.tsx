@@ -163,3 +163,53 @@ export function Navbar({
           </button>
         </div>
       </div>
+
+      
+      {/* Mobile drawer */}
+      {mobileMenuOpen && (
+        <div className="border-b border-[#EDE8E1] bg-white px-4 py-4 md:hidden shadow-lg">
+          <nav className="flex flex-col gap-2">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    onTabChange(item.id);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold ${
+                    isActive
+                      ? "bg-[#B8282E] text-white"
+                      : "text-[#374151] hover:bg-[#FCECE9]"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Icon className={`h-4 w-4 ${isActive ? "text-white" : "text-[#6B7280]"}`} />
+                    <span>{item.label}</span>
+                  </div>
+                  {item.badge && (
+                    <span className="rounded-full bg-[#FCECE9] px-2 py-0.5 text-xs text-[#A0282C] border border-[#F7D2CC]">
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+            <button
+              onClick={() => {
+                onOpenProfile();
+                setMobileMenuOpen(false);
+              }}
+              className="mt-2 flex items-center gap-3 rounded-xl border border-[#F7D2CC] bg-[#FCECE9] px-4 py-3 text-sm font-semibold text-[#A0282C]"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              <span>Adjust Eligibility Profile ({student.fullName})</span>
+            </button>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
