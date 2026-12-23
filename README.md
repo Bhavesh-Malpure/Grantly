@@ -2,6 +2,7 @@
 
 > **The Outpost Hackathon Submission**
 > *Transforming a fragmented, anxiety-inducing scholarship search into an intuitive, high-clarity digital journey.*
+> *Note : This Project I have created only to demonstrate my Typescript Learning into practical Experience , This Project is open for contributions if anyone want to enhance it's functionality.*
 
 ---
 
