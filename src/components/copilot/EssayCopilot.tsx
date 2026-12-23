@@ -198,3 +198,53 @@ Receiving the ${currentScholarship?.title || "Fellowship"} will provide essentia
                   : "text-[#854D0E]"
               }`}
             >
+              {readinessScore}%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Left 7 cols: Essay Editor */}
+        <div className="lg:col-span-7 flex flex-col gap-4">
+          {/* Active Prompt Card */}
+          <div className="rounded-2xl border border-[#F7D2CC] bg-[#FCECE9]/40 p-4 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#A0282C] flex items-center gap-1.5">
+                <BookOpen className="h-4 w-4" />
+                <span>Prompt Requirements</span>
+              </span>
+              <span className="text-xs font-semibold text-[#6B7280]">
+                Word Target: <strong className="text-[#1F2937]">{minWords}–{maxWords}</strong> words
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-[#1F2937] leading-relaxed italic bg-white p-3.5 rounded-xl border border-[#EDE8E1]">
+              &ldquo;
+              {currentScholarship?.requirements.essayPrompts[0] ||
+                "Describe how this grant supports your educational trajectory and service to others."}
+              &rdquo;
+            </p>
+          </div>
+
+          {/* Editor Container */}
+          <div className="flex flex-col rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card flex-1">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EDE8E1]">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-[#1F2937]">Your Draft Workspace</span>
+                <span className="text-[11px] text-[#6B7280] font-medium">
+                  ({wordCount} words • {wordProgress}% of min target)
+                </span>
+              </div>
+
+              <button
+                onClick={handleLoadSample}
+                className="flex items-center gap-1 text-[11px] font-bold text-[#A0282C] hover:text-[#B8282E] hover:underline transition-colors"
+                title="Paste a strong exemplar draft to test the rubric evaluator"
+              >
+                <Lightbulb className="h-3.5 w-3.5" />
+                <span>Load Exemplar Excerpt</span>
+              </button>
+            </div>
+
+            {/* Word Progress Bar */}
