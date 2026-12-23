@@ -98,3 +98,53 @@ export function ProfileModal({
               </label>
               <input
                 id="student-name"
+                type="text"
+                value={formData.fullName}
+                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#1F2937] font-semibold focus:border-[#B8282E] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#B8282E]"
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="student-uni" className="block text-xs font-bold text-[#374151]">
+                Enrolled University
+              </label>
+              <input
+                id="student-uni"
+                type="text"
+                value={formData.university}
+                onChange={(e) => setFormData({ ...formData, university: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#1F2937] font-semibold focus:border-[#B8282E] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#B8282E]"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Major */}
+          <div>
+            <label htmlFor="student-major" className="block text-xs font-bold text-[#374151]">
+              Declared Major / Field of Study
+            </label>
+            <select
+              id="student-major"
+              value={formData.major}
+              onChange={(e) => setFormData({ ...formData, major: e.target.value })}
+              className="mt-1 w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#1F2937] font-semibold focus:border-[#B8282E] focus:bg-white focus:outline-none cursor-pointer"
+            >
+              {MAJORS.map((m) => (
+                <option key={m} value={m} className="bg-white text-[#1F2937]">
+                  {m}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* GPA Slider */}
+          <div className="rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
+            <div className="flex items-center justify-between">
+              <label htmlFor="student-gpa" className="text-xs font-bold text-[#1F2937]">
+                Cumulative GPA
+              </label>
+              <span className="text-sm font-black text-[#A0282C]">
+                {formData.gpa.toFixed(2)}
