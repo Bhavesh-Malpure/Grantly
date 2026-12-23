@@ -248,3 +248,53 @@ Receiving the ${currentScholarship?.title || "Fellowship"} will provide essentia
             </div>
 
             {/* Word Progress Bar */}
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#FAF8F5]">
+              <div
+                className={`h-full transition-all duration-300 ${
+                  wordCount >= minWords && wordCount <= maxWords
+                    ? "bg-[#156536]"
+                    : wordCount > maxWords
+                    ? "bg-[#854D0E]"
+                    : "bg-[#B8282E]"
+                }`}
+                style={{ width: `${Math.min(100, (wordCount / maxWords) * 100)}%` }}
+              />
+            </div>
+
+            {/* Textarea */}
+            <div className="mt-3.5 flex-1">
+              <label htmlFor="essay-textarea" className="sr-only">Essay draft content</label>
+              <textarea
+                id="essay-textarea"
+                rows={14}
+                value={essayContent}
+                onChange={(e) => setEssayContent(e.target.value)}
+                placeholder="Write or paste your scholarship essay draft here. Then click 'Evaluate with Rubric' to get instantaneous criterion-by-criterion feedback..."
+                className="w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-4 text-xs sm:text-sm text-[#1F2937] placeholder-[#9CA3AF] leading-relaxed focus:border-[#B8282E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B8282E]/20 resize-none font-sans"
+              />
+            </div>
+
+            {/* Action Buttons */}
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EDE8E1]">
+              <span className="text-[11px] text-[#6B7280] font-medium">
+                {wordCount < minWords
+                  ? `Need ${minWords - wordCount} more words to reach recommended minimum`
+                  : wordCount > maxWords
+                  ? `${wordCount - maxWords} words over maximum limit`
+                  : "Length is within recommended target range"}
+              </span>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleManualSave}
+                  className="flex items-center gap-1.5 rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs font-semibold text-[#374151] hover:bg-white hover:text-[#1F2937] transition-colors"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>Save Draft</span>
+                </button>
+
+                <button
+                  onClick={handleRunEvaluation}
+                  disabled={isEvaluating || essayContent.trim().length === 0}
+                  className="flex items-center gap-1.5 rounded-xl bg-[#B8282E] px-4 py-2 text-xs font-bold text-white hover:bg-[#9E2025] transition-all shadow-crimson disabled:opacity-50 disabled:cursor-not-allowed"
+                >
