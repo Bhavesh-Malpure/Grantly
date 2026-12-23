@@ -248,3 +248,53 @@ export function ProfileModal({
                   })
                 }
                 className="mt-1 w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#1F2937] font-semibold focus:border-[#B8282E] focus:bg-white focus:outline-none cursor-pointer"
+              >
+                <option value="High" className="bg-white text-[#1F2937]">
+                  High Need (Pell Eligible / EFC &lt; $3,500)
+                </option>
+                <option value="Moderate" className="bg-white text-[#1F2937]">
+                  Moderate Need
+                </option>
+                <option value="Low" className="bg-white text-[#1F2937]">
+                  Low Need / Merit-Oriented
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="tuition-input" className="block text-xs font-bold text-[#374151]">
+                Annual Cost of Attendance ($)
+              </label>
+              <input
+                id="tuition-input"
+                type="number"
+                value={formData.totalTuitionAnnual}
+                onChange={(e) =>
+                  setFormData({ ...formData, totalTuitionAnnual: parseInt(e.target.value, 10) || 0 })
+                }
+                className="mt-1 w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#1F2937] font-semibold focus:border-[#B8282E] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#EDE8E1]">
+            <button
+              type="button"
+              onClick={handleResetToDefault}
+              className="flex items-center gap-1.5 text-xs font-medium text-[#6B7280] hover:text-[#A0282C] transition-colors"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Reset to Defaults</span>
+            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-4 py-2 text-xs font-semibold text-[#4B5563] hover:bg-white hover:text-[#1F2937] transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
