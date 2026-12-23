@@ -498,3 +498,26 @@ export default function GrantlyApp() {
       {/* Detail Inspection Modal */}
       <ScholarshipDetailModal
         scholarship={detailScholarship}
+        isOpen={isDetailOpen}
+        onClose={() => {
+          setIsDetailOpen(false);
+          setDetailScholarship(null);
+        }}
+        isTracked={detailScholarship ? isTracked(detailScholarship.id) : false}
+        onToggleTrack={handleToggleTrack}
+        onOpenInCopilot={handleOpenInCopilot}
+      />
+
+      {/* Student Profile Tuner Modal */}
+      <ProfileModal
+        isOpen={isProfileOpen}
+        onClose={() => setIsProfileOpen(false)}
+        student={student}
+        onSaveProfile={handleSaveProfile}
+      />
+
+      {/* Global Toast Notifications */}
+      <ToastContainer toasts={toasts} onDismiss={removeToast} />
+    </div>
+  );
+}
