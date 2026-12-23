@@ -48,3 +48,53 @@ Grantly deliberately does **not** try to be a generic scholarship search engine.
 
 ### 3.1 Explainable Match Engine & Criteria Matrix
 Every scholarship displays a calculated **Match Score** (e.g. 96%) instead of a flat list entry. Opening a scholarship reveals an unambiguous qualification breakdown — each requirement tagged **Met**, **Gap**, or **Optional** — comparing the student's actual profile values against the scholarship's stated benchmarks, paired with an actionable tip on how to close any gap.
+
+### 3.2 Application Sprint (Kanban Pipeline)
+A stage-managed workflow across five stages — **Saved → Drafting → In Review → Submitted → Awarded** — with interactive checklist milestones per card, deadline-urgency countdowns, and live funding statistics that update as cards move through the pipeline.
+
+### 3.3 Essay Readiness & Rubric Copilot
+An interactive draft workshop where a student pastes or writes an essay draft and tests it against the real evaluation dimensions a committee uses — **Prompt Alignment, Word Target, Technical Rigor, Tone & Polish** — receiving a real-time readiness score and concrete, dimension-by-dimension diagnostic feedback.
+
+### 3.4 Financial Aid Impact Simulator & Ledger
+A live ledger that connects external scholarship awards to a student's existing institutional aid, calculates the remaining tuition gap, and models student-loan debt avoidance over a 10-year repayment trajectory — turning an abstract "you won $2,000" into a concrete, felt financial outcome.
+
+---
+
+## 4. Tech Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Framework | [Next.js](https://nextjs.org/) (App Router, React 18, TypeScript) | Mandatory modern framework requirement; file-based routing keeps the IA simple for a single-page-feeling app |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) | Utility-first styling makes a consistent glass/slate design token system fast to enforce across every component |
+| Visual System | Glassmorphism — Slate & Grey monochrome base, single desaturated Sky accent | Reads premium and calm rather than noisy; appropriate for a finance-adjacent, trust-sensitive product |
+| Icons | [Lucide React](https://lucide.dev/) | Lightweight, tree-shakeable, consistent stroke-style icon set |
+| Micro-interactions | Canvas Confetti (celebratory award burst), animated glass toasts, live rubric evaluator | Reinforces the one "memorable moment" per section 8 without relying on heavy animation libraries |
+| Language | TypeScript throughout | End-to-end type safety across mock data, component props, and state |
+
+**Stack justification:** built strictly on the mandatory hackathon stack with no unnecessary external dependencies, prioritizing fast client-side renders, full type safety, and zero backend latency since no server round-trip is required.
+
+---
+
+## 5. Architecture
+
+### 5.1 High-Level Component Architecture
+
+```mermaid
+graph TD
+    A["Next.js App Router"] --> B["app/layout.tsx<br/>Root Shell + Theme Tokens"]
+    B --> C["app/page.tsx<br/>Main Composition"]
+
+    C --> NAV["components/layout/Navbar.tsx"]
+    C --> DISC["Discovery Module"]
+    C --> PIPE["Pipeline Module"]
+    C --> LEDG["Ledger Module"]
+    C --> PROF["Profile Module"]
+    C --> COPI["Copilot Module"]
+    C --> UI["components/ui/Toast.tsx"]
+
+    DISC --> D1["FilterBar.tsx"]
+    DISC --> D2["ScholarshipCard.tsx"]
+    DISC --> D3["ScholarshipDetailModal.tsx"]
+
+    PIPE --> P1["ApplicationKanban.tsx"]
+    LEDG --> L1["FinancialAidLedger.tsx"]
