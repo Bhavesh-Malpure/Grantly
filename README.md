@@ -147,3 +147,54 @@ grantly/
 ├── package-lock.json
 ├── postcss.config.mjs
 ├── README.md
+├── tailwind.config.ts
+├── tsconfig.json
+└── src/
+    ├── app/
+    │   ├── globals.css        # slate/glass theme tokens, base reset
+    │   ├── layout.tsx         # root shell
+    │   └── page.tsx           # main composition
+    ├── components/
+    │   ├── copilot/
+    │   │   └── EssayCopilot.tsx
+    │   ├── discovery/
+    │   │   ├── FilterBar.tsx
+    │   │   ├── ScholarshipCard.tsx
+    │   │   └── ScholarshipDetailModal.tsx
+    │   ├── layout/
+    │   │   └── Navbar.tsx
+    │   ├── ledger/
+    │   │   └── FinancialAidLedger.tsx
+    │   ├── pipeline/
+    │   │   └── ApplicationKanban.tsx
+    │   ├── profile/
+    │   │   └── ProfileModal.tsx
+    │   └── ui/
+    │       └── Toast.tsx
+    ├── lib/
+    │   ├── mockData.ts        # scholarships + applications + user profile
+    │   └── utils.ts           # formatting, filter/sort, match-score helpers
+    └── types/
+        ├── application.ts
+        └── scholarship.ts
+```
+
+### 5.4 Data Flow
+Since there is no backend, "data flow" means **client-side state flow**:
+1. `mockData.ts` seeds the initial scholarships, applications, and student profile into React state at the page level.
+2. `ProfileModal` edits write back to that profile state; every dependent view (match scores on `ScholarshipCard`, the criteria matrix in `ScholarshipDetailModal`) recalculates from the updated profile on the next render — this is what powers the "what if I raise my GPA?" simulation.
+3. Moving a card in `ApplicationKanban` updates that application's `stage` field, which the `FinancialAidLedger` reads to decide whether an award counts toward the tuition-gap calculation.
+4. `EssayCopilot` is self-contained — it reads a draft string and scores it against a fixed rubric definition, with no dependency on the scholarship/application state.
+
+---
+
+## 6. User Journey & Information Architecture
+
+### 6.1 Primary Flow
+
+```mermaid
+flowchart LR
+    A["Discover & Match<br/>search · filter · thresholds"] --> B["Inspect Criteria<br/>Met / Gap / Optional"]
+    B --> C["Track in Sprint<br/>5-stage Kanban"]
+    B --> E["Essay Copilot<br/>rubric evaluator"]
+    C --> F["Aid Impact Ledger<br/>tuition gap + debt avoidance"]
