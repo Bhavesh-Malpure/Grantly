@@ -298,3 +298,15 @@ export function ProfileModal({
               </button>
               <button
                 type="submit"
+                className="flex items-center gap-1.5 rounded-xl bg-[#B8282E] px-5 py-2 text-xs font-bold text-white hover:bg-[#9E2025] transition-all shadow-crimson"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Apply & Recalculate Matches</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
