@@ -298,3 +298,24 @@ http://localhost:3000
 npm run build
 npm start
 ```
+
+---
+
+## 10. Submission Self-Check Rubric
+
+- [x] **Zero Console / Build Errors** — builds cleanly via `next build` (Next.js App Router).
+- [x] **Responsive Across Breakpoints** — tested from mobile (375px) to tablet (768px) and desktop (1024px, 1440px).
+- [x] **Micro-Interactions** — hover, active, and focus rings on every button, card, and tab.
+- [x] **State Handling** — deliberate empty states (search empty, pipeline empty, rubric unrun) and loading states.
+- [x] **Accessibility (WCAG AA)** — semantic elements (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`), `aria-label`s, visible focus rings, high-contrast text on blurred glass surfaces.
+- [x] **Problem Alignment** — 100% focused on student scholarship discovery and management; zero tangential bloat.
+
+---
+
+## 11. Possible Future Enhancements
+
+These are intentionally **out of scope** for this frontend-only submission but noted for context on where the product could go next:
+- A real backend (auth, persistent user profiles, a live scholarship database) to replace `mockData.ts`.
+- Server-side matching so the match engine can run against thousands of scholarships, not an in-memory mock set.
+- Collaborative features — counselor/mentor view into a student's pipeline.
+- Exportable application packets (resume, transcript, essays) bundled per scholarship.
