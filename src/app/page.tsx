@@ -148,3 +148,53 @@ export default function GrantlyApp() {
   const filteredScholarships = useMemo(() => {
     return recalculatedScholarships
       .filter((sch) => {
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const matchTitle = sch.title.toLowerCase().includes(q);
+          const matchProvider = sch.provider.toLowerCase().includes(q);
+          const matchCategory = sch.category.toLowerCase().includes(q);
+          const matchDesc = sch.description.toLowerCase().includes(q);
+          if (!matchTitle && !matchProvider && !matchCategory && !matchDesc) {
+            return false;
+          }
+        }
+
+        if (selectedCategory !== "All" && sch.category !== selectedCategory) {
+          return false;
+        }
+
+        if (sch.matchScore < minMatchScore) {
+          return false;
+        }
+
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === "match") return b.matchScore - a.matchScore;
+        if (sortBy === "deadline") return a.deadlineDays - b.deadlineDays;
+        if (sortBy === "amount") return b.amount - a.amount;
+        if (sortBy === "effort") return a.estimatedHours - b.estimatedHours;
+        return 0;
+      });
+  }, [recalculatedScholarships, searchQuery, selectedCategory, minMatchScore, sortBy]);
+
+  const isTracked = (scholarshipId: string) => {
+    return applications.some((app) => app.scholarshipId === scholarshipId);
+  };
+
+  const handleToggleTrack = (sch: Scholarship) => {
+    if (isTracked(sch.id)) {
+      setApplications((prev) => prev.filter((a) => a.scholarshipId !== sch.id));
+      addToast("info", "Removed from Sprint", `${sch.title} is no longer in your active pipeline.`);
+    } else {
+      const newApp: ApplicationRecord = {
+        id: `app_${sch.id}_${Date.now()}`,
+        scholarshipId: sch.id,
+        stage: "saved",
+        dateAdded: new Date().toISOString().split("T")[0],
+        notes: `Queued from Discovery Hub. Due in ${sch.deadlineDays} days.`,
+        checklist: [
+          {
+            id: `chk_${Date.now()}_1`,
+            title: sch.requirements.transcriptsRequired
+              ? "Attach Official Academic Transcript (.pdf)"
