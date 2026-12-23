@@ -98,3 +98,53 @@ export default function GrantlyApp() {
       if (sch.eligibility.financialNeedRequired) {
         if (student.financialNeedLevel === "High") score += 10;
         else if (student.financialNeedLevel === "Moderate") score += 5;
+        else score -= 15;
+      }
+
+      const finalScore = Math.min(99, Math.max(45, score));
+
+      const updatedCriteria = sch.matchCriteria.map((c) => {
+        if (c.id === "c1" && c.label.includes("GPA")) {
+          return {
+            ...c,
+            studentValue: `${student.gpa.toFixed(2)} Cumulative`,
+            status: student.gpa >= sch.eligibility.minGpa ? ("matched" as const) : ("gap" as const),
+            tip:
+              student.gpa >= sch.eligibility.minGpa
+                ? "GPA exceeds benchmark."
+                : `Need to raise GPA by ${(sch.eligibility.minGpa - student.gpa).toFixed(2)} points.`,
+          };
+        }
+        if (c.label.includes("First-Generation")) {
+          return {
+            ...c,
+            studentValue: student.firstGeneration ? "Yes (First-Gen)" : "No",
+            status: student.firstGeneration ? ("matched" as const) : ("gap" as const),
+          };
+        }
+        if (c.label.includes("Hours") || c.label.includes("Service")) {
+          return {
+            ...c,
+            studentValue: `${student.communityServiceHours} documented hours`,
+            status: student.communityServiceHours >= 50 ? ("matched" as const) : ("gap" as const),
+            tip:
+              student.communityServiceHours >= 50
+                ? "Target milestone unlocked!"
+                : `Log ${50 - student.communityServiceHours} more hours to unlock priority tier.`,
+          };
+        }
+        return c;
+      });
+
+      return {
+        ...sch,
+        matchScore: finalScore,
+        matchCriteria: updatedCriteria,
+      };
+    });
+  }, [student, rawScholarships]);
+
+  // Filtering & Sorting
+  const filteredScholarships = useMemo(() => {
+    return recalculatedScholarships
+      .filter((sch) => {
