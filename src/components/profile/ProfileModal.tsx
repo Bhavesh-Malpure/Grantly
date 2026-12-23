@@ -148,3 +148,53 @@ export function ProfileModal({
               </label>
               <span className="text-sm font-black text-[#A0282C]">
                 {formData.gpa.toFixed(2)}
+              </span>
+            </div>
+            <input
+              id="student-gpa"
+              type="range"
+              min="2.5"
+              max="4.0"
+              step="0.01"
+              value={formData.gpa}
+              onChange={(e) => setFormData({ ...formData, gpa: parseFloat(e.target.value) })}
+              className="mt-2 w-full accent-[#B8282E] cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] text-[#6B7280] mt-1 font-medium">
+              <span>2.50 (Pass)</span>
+              <span>3.00 (Good)</span>
+              <span>3.50 (Honors)</span>
+              <span>4.00 (Perfect)</span>
+            </div>
+          </div>
+
+          {/* Community Hours & First Gen */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
+              <div className="flex items-center justify-between">
+                <label htmlFor="student-hours" className="text-xs font-bold text-[#1F2937]">
+                  Volunteer / Service Hours
+                </label>
+                <span className="text-xs font-black text-[#A0282C]">
+                  {formData.communityServiceHours} hrs
+                </span>
+              </div>
+              <input
+                id="student-hours"
+                type="range"
+                min="0"
+                max="100"
+                step="2"
+                value={formData.communityServiceHours}
+                onChange={(e) =>
+                  setFormData({ ...formData, communityServiceHours: parseInt(e.target.value, 10) })
+                }
+                className="mt-2 w-full accent-[#B8282E] cursor-pointer"
+              />
+              <span className="text-[10px] text-[#6B7280] block mt-1">
+                Apex & Atlas grants recommend &ge; 50 hrs
+              </span>
+            </div>
+
+            {/* First-Gen Toggle */}
+            <div className="flex flex-col justify-between rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
