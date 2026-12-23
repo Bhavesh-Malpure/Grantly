@@ -48,3 +48,53 @@ export function EssayCopilot({
   const wordCount = essayContent.trim() ? essayContent.trim().split(/\s+/).length : 0;
   const minWords = currentScholarship?.requirements.minWords || 400;
   const maxWords = currentScholarship?.requirements.maxWords || 750;
+  const wordProgress = Math.min(100, Math.round((wordCount / minWords) * 100));
+
+  const handleScholarshipSwitch = (newId: string) => {
+    onSelectScholarshipId(newId);
+    const targetApp = applications.find((a) => a.scholarshipId === newId);
+    setEssayContent(targetApp?.essayDraft || "");
+    setRubricResults(targetApp?.rubricAnalysis || []);
+    setReadinessScore(targetApp?.readinessScore || 45);
+  };
+
+  const handleLoadSample = () => {
+    const sampleText = `In modern automated decision systems, machine learning models frequently codify structural inequities under the guise of neutral optimization. During my junior year studying Computer Science and Data Ethics at Pacific Northwest University, my core focus has been developing computational auditing tools to systematically detect and mitigate algorithmic bias.
+
+Through my capstone research project, our team engineered an open-source diagnostic framework that evaluates predictive neural networks across multi-dimensional fairness criteria—specifically demographic parity, predictive rate parity, and equalized odds. By testing benchmark credit-scoring and recidivism prediction datasets, we demonstrated that standard L2 regularization and loss penalties fail to prevent disparate impact when demographic subgroups have unequal baseline representation. We subsequently implemented a post-processing calibration layer that restored equalized opportunity without reducing general predictive recall.
+
+Yet technical solutions alone cannot solve social dilemmas. My commitment to ethical technology extends to grassroots participatory governance. As a lead student coordinator in our university's Code for Community initiative, I co-facilitated monthly digital literacy and algorithmic awareness clinics for local non-profit workers and immigrant service advocates. Witnessing how opaque eligibility software frequently creates barriers for families in our region reinforced my conviction that technology must be held accountable to the public it serves.
+
+Receiving the ${currentScholarship?.title || "Fellowship"} will provide essential financial stability, allowing me to dedicate 20 hours weekly to completing this open-source auditing suite, publishing our peer-reviewed benchmarks, and pursuing graduate research in responsible AI governance.`;
+
+    setEssayContent(sampleText);
+  };
+
+  const handleRunEvaluation = () => {
+    setIsEvaluating(true);
+    setTimeout(() => {
+      const hasEthics = essayContent.toLowerCase().includes("ethic") || essayContent.toLowerCase().includes("fairness") || essayContent.toLowerCase().includes("communit");
+      const hasSpecifics = essayContent.toLowerCase().includes("research") || essayContent.toLowerCase().includes("project") || essayContent.toLowerCase().includes("initiative");
+
+      let promptScore = 75;
+      if (hasEthics && hasSpecifics) promptScore = 92;
+      else if (hasEthics || hasSpecifics) promptScore = 82;
+
+      let lengthScore = 50;
+      if (wordCount >= minWords && wordCount <= maxWords) {
+        lengthScore = 95;
+      } else if (wordCount >= minWords * 0.7) {
+        lengthScore = 80;
+      } else if (wordCount > 100) {
+        lengthScore = 65;
+      }
+
+      const technicalScore = wordCount > 200 ? 88 : 70;
+      const visionScore = wordCount > 250 ? 90 : 68;
+
+      const newRubric: RubricDimension[] = [
+        {
+          dimension: "Prompt & Mission Alignment",
+          score: promptScore,
+          weight: "30%",
+          status: promptScore >= 85 ? "strong" : "adequate",
