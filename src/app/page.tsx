@@ -448,3 +448,53 @@ export default function GrantlyApp() {
               </div>
             )}
           </section>
+        )}
+
+        {/* TAB 2: APPLICATION SPRINT / KANBAN PIPELINE */}
+        {activeTab === "pipeline" && (
+          <section aria-label="Application Sprint Pipeline" className="flex flex-col gap-6 animate-in fade-in duration-200">
+            <ApplicationKanban
+              applications={applications}
+              scholarships={recalculatedScholarships}
+              onUpdateStage={handleUpdateStage}
+              onToggleChecklist={handleToggleChecklist}
+              onDeleteApplication={handleDeleteApplication}
+              onOpenCopilot={handleOpenInCopilot}
+              onOpenDetails={(s) => {
+                setDetailScholarship(s);
+                setIsDetailOpen(true);
+              }}
+              onNavigateToDiscover={() => setActiveTab("discover")}
+            />
+          </section>
+        )}
+
+        {/* TAB 3: ESSAY COPILOT & RUBRIC WORKSHOP */}
+        {activeTab === "copilot" && (
+          <section aria-label="Essay Copilot Workshop" className="flex flex-col gap-6 animate-in fade-in duration-200">
+            <EssayCopilot
+              applications={applications}
+              scholarships={recalculatedScholarships}
+              selectedScholarshipId={selectedCopilotSchId}
+              onSelectScholarshipId={setSelectedCopilotSchId}
+              onSaveDraft={handleSaveDraft}
+            />
+          </section>
+        )}
+
+        {/* TAB 4: FINANCIAL AID LEDGER & IMPACT SIMULATOR */}
+        {activeTab === "ledger" && (
+          <section aria-label="Aid Ledger & Simulator" className="flex flex-col gap-6 animate-in fade-in duration-200">
+            <FinancialAidLedger
+              student={student}
+              applications={applications}
+              scholarships={recalculatedScholarships}
+              onNavigateToSprint={() => setActiveTab("pipeline")}
+            />
+          </section>
+        )}
+      </main>
+
+      {/* Detail Inspection Modal */}
+      <ScholarshipDetailModal
+        scholarship={detailScholarship}
