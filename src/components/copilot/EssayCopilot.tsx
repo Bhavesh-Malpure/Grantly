@@ -148,3 +148,53 @@ Receiving the ${currentScholarship?.title || "Fellowship"} will provide essentia
   const handleManualSave = () => {
     if (currentApp) {
       onSaveDraft(currentApp.id, essayContent, readinessScore, rubricResults);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Header bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 shadow-card">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="rounded-lg bg-[#FCECE9] px-2.5 py-0.5 text-xs font-bold text-[#A0282C] border border-[#F7D2CC]">
+              Copilot Workshop
+            </span>
+            <span className="text-xs text-[#6B7280]">Interactive Rubric Evaluator</span>
+          </div>
+          <h2 className="mt-1 text-lg sm:text-xl font-extrabold text-[#1F2937]">
+            Essay Readiness & Rubric Copilot
+          </h2>
+        </div>
+
+        {/* Scholarship selector */}
+        <div className="flex items-center gap-3">
+          <label htmlFor="scholarship-select" className="sr-only">Choose Scholarship</label>
+          <div className="flex flex-col">
+            <span className="text-[11px] text-[#6B7280] font-semibold">Target Scholarship:</span>
+            <select
+              id="scholarship-select"
+              value={selectedScholarshipId}
+              onChange={(e) => handleScholarshipSwitch(e.target.value)}
+              className="mt-1 rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3 py-2 text-xs sm:text-sm text-[#1F2937] font-semibold focus:border-[#B8282E] focus:outline-none cursor-pointer"
+            >
+              {scholarships.map((sch) => (
+                <option key={sch.id} value={sch.id} className="bg-white text-[#1F2937]">
+                  {sch.title} ({sch.amountFormatted})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Readiness gauge */}
+          <div className="flex flex-col items-center rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-4 py-2 text-center">
+            <span className="text-[10px] uppercase tracking-wider text-[#6B7280] font-bold">Readiness</span>
+            <span
+              className={`text-lg font-black ${
+                readinessScore >= 85
+                  ? "text-[#156536]"
+                  : readinessScore >= 70
+                  ? "text-[#A0282C]"
+                  : "text-[#854D0E]"
+              }`}
+            >
