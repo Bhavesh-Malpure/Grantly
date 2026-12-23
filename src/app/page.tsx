@@ -48,3 +48,53 @@ export default function GrantlyApp() {
   const addToast = (type: "success" | "warning" | "info", title: string, description?: string) => {
     const newToast: ToastMessage = {
       id: "toast_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
+      type,
+      title,
+      description,
+    };
+    setToasts((prev) => [...prev, newToast]);
+  };
+
+  const removeToast = (id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  // Dynamic Scholarship Recalculation Engine based on Student Profile
+  const recalculatedScholarships = useMemo(() => {
+    return rawScholarships.map((sch) => {
+      let score = 50;
+
+      // GPA evaluation (30 pts)
+      const meetsGpa = student.gpa >= sch.eligibility.minGpa;
+      if (meetsGpa) {
+        score += 25;
+        if (student.gpa >= sch.eligibility.minGpa + 0.3) score += 5;
+      } else {
+        score -= 20;
+      }
+
+      // Major alignment (15 pts)
+      const normalizedStudentMajor = student.major.toLowerCase();
+      const majorMatch = sch.eligibility.majors.some(
+        (m) =>
+          m === "All Majors Welcome" ||
+          m === "Any accredited undergraduate degree program" ||
+          normalizedStudentMajor.includes(m.toLowerCase()) ||
+          m.toLowerCase().includes("computer") ||
+          m.toLowerCase().includes("stem")
+      );
+      if (majorMatch) score += 15;
+
+      // First-Gen alignment (10 pts)
+      if (sch.eligibility.firstGenOnly) {
+        if (student.firstGeneration) {
+          score += 10;
+        } else {
+          score -= 30;
+        }
+      }
+
+      // Financial Need (10 pts)
+      if (sch.eligibility.financialNeedRequired) {
+        if (student.financialNeedLevel === "High") score += 10;
+        else if (student.financialNeedLevel === "Moderate") score += 5;
