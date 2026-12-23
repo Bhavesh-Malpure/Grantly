@@ -348,3 +348,53 @@ Receiving the ${currentScholarship?.title || "Fellowship"} will provide essentia
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             {isStrong ? (
+                              <CheckCircle2 className="h-4 w-4 text-[#156536] shrink-0" />
+                            ) : (
+                              <AlertTriangle className="h-4 w-4 text-[#854D0E] shrink-0" />
+                            )}
+                            <h4 className="text-xs font-bold text-[#1F2937]">{item.dimension}</h4>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] text-[#6B7280]">({item.weight})</span>
+                            <span
+                              className={`text-xs font-black ${
+                                item.score >= 85
+                                  ? "text-[#156536]"
+                                  : item.score >= 70
+                                  ? "text-[#A0282C]"
+                                  : "text-[#854D0E]"
+                              }`}
+                            >
+                              {item.score}/100
+                            </span>
+                          </div>
+                        </div>
+
+                        <p className="mt-2 text-[11px] text-[#374151] leading-relaxed font-medium">
+                          {item.feedback}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Rubric Summary Card */}
+            <div className="mt-5 rounded-xl bg-[#FAF8F5] p-3.5 border border-[#EDE8E1]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-[#1F2937]">Composite Readiness Index:</span>
+                <span className="font-black text-[#A0282C] text-sm">{readinessScore}%</span>
+              </div>
+              <p className="mt-1 text-[11px] text-[#6B7280]">
+                {readinessScore >= 85
+                  ? "Excellent draft readiness! Review formatting and submit for faculty review."
+                  : "Good progress. Follow the diagnostic hints above to push your score past 85%."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
