@@ -298,3 +298,53 @@ Receiving the ${currentScholarship?.title || "Fellowship"} will provide essentia
                   disabled={isEvaluating || essayContent.trim().length === 0}
                   className="flex items-center gap-1.5 rounded-xl bg-[#B8282E] px-4 py-2 text-xs font-bold text-white hover:bg-[#9E2025] transition-all shadow-crimson disabled:opacity-50 disabled:cursor-not-allowed"
                 >
+                  <Sparkles className={`h-3.5 w-3.5 ${isEvaluating ? "animate-spin" : ""}`} />
+                  <span>{isEvaluating ? "Analyzing Rubric..." : "Evaluate with Rubric"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right 5 cols: Rubric Analysis & Feedback */}
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="rounded-2xl border border-[#EDE8E1] bg-white p-5 shadow-card flex-1 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-[#EDE8E1]">
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="h-4 w-4 text-[#A0282C]" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1F2937]">
+                    Committee Rubric Diagnostic
+                  </h3>
+                </div>
+                <span className="text-[11px] text-[#6B7280] font-medium">Objective scoring</span>
+              </div>
+
+              {rubricResults.length === 0 ? (
+                <div className="mt-8 rounded-2xl border border-dashed border-[#EDE8E1] p-6 text-center bg-[#FAF8F5]">
+                  <HelpCircle className="mx-auto h-8 w-8 text-[#9CA3AF]" />
+                  <h4 className="mt-3 text-xs font-bold text-[#1F2937]">No Rubric Analysis Run Yet</h4>
+                  <p className="mt-1 text-[11px] text-[#6B7280] leading-relaxed">
+                    Type your thoughts or click &ldquo;Load Exemplar Excerpt&rdquo; and click &ldquo;Evaluate with Rubric&rdquo; to test thesis clarity, word length, and alignment.
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-4 space-y-3">
+                  {rubricResults.map((item, idx) => {
+                    const isStrong = item.status === "strong";
+                    const isNeedsWork = item.status === "needs_work";
+
+                    return (
+                      <div
+                        key={idx}
+                        className={`rounded-xl border p-3.5 transition-colors ${
+                          isStrong
+                            ? "border-[#C3E6D1] bg-[#E7F5ED]/60"
+                            : isNeedsWork
+                            ? "border-[#F5E6AC] bg-[#FAF3D8]/60"
+                            : "border-[#F7D2CC] bg-[#FCECE9]/40"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            {isStrong ? (
