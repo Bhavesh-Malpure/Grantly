@@ -198,3 +198,53 @@ export function ProfileModal({
 
             {/* First-Gen Toggle */}
             <div className="flex flex-col justify-between rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] p-3.5">
+              <div>
+                <span className="text-xs font-bold text-[#1F2937]">First-Generation Student</span>
+                <p className="text-[10px] text-[#6B7280] mt-0.5">
+                  Neither parent completed a 4-year degree
+                </p>
+              </div>
+
+              <div className="mt-2 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, firstGeneration: true })}
+                  className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${
+                    formData.firstGeneration
+                      ? "bg-[#FCECE9] text-[#A0282C] border border-[#F7D2CC]"
+                      : "bg-white text-[#6B7280] border border-[#EDE8E1]"
+                  }`}
+                >
+                  Yes (First-Gen)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, firstGeneration: false })}
+                  className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${
+                    !formData.firstGeneration
+                      ? "bg-[#FCECE9] text-[#A0282C] border border-[#F7D2CC]"
+                      : "bg-white text-[#6B7280] border border-[#EDE8E1]"
+                  }`}
+                >
+                  No
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Need Level & Tuition */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="need-level" className="block text-xs font-bold text-[#374151]">
+                FAFSA Need Tier
+              </label>
+              <select
+                id="need-level"
+                value={formData.financialNeedLevel}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    financialNeedLevel: e.target.value as "Low" | "Moderate" | "High",
+                  })
+                }
+                className="mt-1 w-full rounded-xl border border-[#EDE8E1] bg-[#FAF8F5] px-3.5 py-2 text-xs text-[#1F2937] font-semibold focus:border-[#B8282E] focus:bg-white focus:outline-none cursor-pointer"
