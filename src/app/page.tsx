@@ -398,3 +398,53 @@ export default function GrantlyApp() {
               onMinMatchScoreChange={setMinMatchScore}
               sortBy={sortBy}
               onSortByChange={setSortBy}
+              totalCount={recalculatedScholarships.length}
+              filteredCount={filteredScholarships.length}
+              onResetFilters={() => {
+                setSearchQuery("");
+                setSelectedCategory("All");
+                setMinMatchScore(0);
+                setSortBy("match");
+              }}
+            />
+
+            {/* Scholarship Cards Grid */}
+            {filteredScholarships.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-[#EDE8E1] bg-white p-12 text-center shadow-card">
+                <HelpCircle className="mx-auto h-12 w-12 text-[#9CA3AF]" />
+                <h3 className="mt-4 text-base font-bold text-[#1F2937]">
+                  No scholarships matched your filters
+                </h3>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Try clearing your search terms or lowering the match threshold.
+                </p>
+                <button
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedCategory("All");
+                    setMinMatchScore(0);
+                    setSortBy("match");
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#B8282E] px-4 py-2 text-xs font-bold text-white hover:bg-[#9E2025] transition-colors shadow-crimson"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset All Filters</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredScholarships.map((sch) => (
+                  <ScholarshipCard
+                    key={sch.id}
+                    scholarship={sch}
+                    isTracked={isTracked(sch.id)}
+                    onOpenDetails={(s) => {
+                      setDetailScholarship(s);
+                      setIsDetailOpen(true);
+                    }}
+                    onToggleTrack={handleToggleTrack}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
