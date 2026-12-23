@@ -198,3 +198,53 @@ flowchart LR
     B --> C["Track in Sprint<br/>5-stage Kanban"]
     B --> E["Essay Copilot<br/>rubric evaluator"]
     C --> F["Aid Impact Ledger<br/>tuition gap + debt avoidance"]
+    E --> F
+    A --> D["Profile Tuner<br/>recalculates match scores"]
+    D -.feeds back into.-> A
+
+    style A fill:#0f172a,stroke:#38bdf8,color:#f1f5f9
+    style C fill:#0f172a,stroke:#38bdf8,color:#f1f5f9
+    style F fill:#0f172a,stroke:#38bdf8,color:#f1f5f9
+```
+
+1. **Discover & Match** — Browse opportunities with instant search, category filtering, match-score thresholds, and urgency indicators.
+2. **Criteria Inspection (Detail Modal)** — Uncover why a scholarship is a 96% match by reviewing every prerequisite against the student's credentials.
+3. **Application Sprint** — Progress cards through *Saved → Drafting → In Review → Submitted → Awarded*; completing checklist tasks updates milestone meters, and reaching *Awarded* triggers celebratory confetti and updates the ledger.
+4. **Essay Copilot** — Write or load a draft, monitor word targets in real time, and run the rubric evaluator.
+5. **Aid Impact Ledger** — Visualize net tuition cost reduction and simulate what-if winning scenarios.
+6. **Profile Tuner** — Adjust GPA, major, volunteer hours, or first-gen status to watch the entire database recalculate match indices dynamically.
+
+### 6.2 Application Sprint — Stage Transitions
+
+```mermaid
+stateDiagram-v2
+    [*] --> Saved
+    Saved --> Drafting : start application
+    Drafting --> InReview : submit for internal review
+    InReview --> Submitted : finalize & submit
+    Submitted --> Awarded : scholarship granted 🎉
+    Submitted --> Drafting : revisions requested
+    Awarded --> [*]
+```
+
+Reaching **Awarded** is the one state transition in the whole app wired to a celebratory payoff (confetti burst + ledger update) — deliberately, so the one moment that matters most to the user is the one moment the UI makes unmistakably felt.
+
+---
+
+## 7. Design System — Glassmorphism (Slate & Grey)
+
+Defined and strictly maintained across every surface, modal, card, and navigation component:
+
+```css
+/*
+ Base Slate & Grey Palette:
+   - Deep Void Base: #070b14 (slate-950)
+   - Primary Dark Canvas: #0f172a (slate-900)
+   - Structural Glass Fill: #131f37 (slate-850)
+   - Subtle Dividers / Pills: #1e293b (slate-800)
+   - High Contrast Body Text: #94a3b8 (slate-400)
+   - Subheadings & Labels: #e2e8f0 (slate-200)
+   - Primary Headings: #f1f5f9 (slate-100) — >10:1 WCAG contrast
+
+ Opacity & Blur Recipe:
+   - Standard Glass Panel:
