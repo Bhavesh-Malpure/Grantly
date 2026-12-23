@@ -198,3 +198,53 @@ export default function GrantlyApp() {
             id: `chk_${Date.now()}_1`,
             title: sch.requirements.transcriptsRequired
               ? "Attach Official Academic Transcript (.pdf)"
+              : "Attach Student Resume",
+            completed: false,
+            required: true,
+          },
+          {
+            id: `chk_${Date.now()}_2`,
+            title:
+              sch.requirements.lettersOfRecommendation > 0
+                ? `Request ${sch.requirements.lettersOfRecommendation} Faculty Endorsement Letters`
+                : "Verify Enrollment Verification Letter",
+            completed: false,
+            required: true,
+          },
+          {
+            id: `chk_${Date.now()}_3`,
+            title: `Draft Scholarship Essay (${sch.requirements.minWords}–${sch.requirements.maxWords} words)`,
+            completed: false,
+            required: true,
+          },
+        ],
+        essayDraft: "",
+        essayWordCount: 0,
+        readinessScore: 30,
+        rubricAnalysis: [],
+      };
+      setApplications((prev) => [newApp, ...prev]);
+      addToast(
+        "success",
+        "Added to Application Sprint",
+        `${sch.title} added to Saved stage with automated milestone checklist.`
+      );
+    }
+  };
+
+  const handleUpdateStage = (appId: string, newStage: ApplicationStage) => {
+    setApplications((prev) =>
+      prev.map((app) => (app.id === appId ? { ...app, stage: newStage } : app))
+    );
+
+    const app = applications.find((a) => a.id === appId);
+    const sch = app ? rawScholarships.find((s) => s.id === app.scholarshipId) : null;
+    const schTitle = sch?.title || "Application";
+
+    if (newStage === "awarded") {
+      try {
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ["#A0282C", "#B8282E", "#FCECE9", "#156536", "#FAF3D8"],
