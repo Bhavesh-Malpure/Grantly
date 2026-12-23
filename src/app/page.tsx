@@ -298,3 +298,53 @@ export default function GrantlyApp() {
     readiness: number,
     rubric: RubricDimension[]
   ) => {
+    setApplications((prev) =>
+      prev.map((app) => {
+        if (app.id === appId) {
+          return {
+            ...app,
+            essayDraft: essay,
+            essayWordCount: essay.trim() ? essay.trim().split(/\s+/).length : 0,
+            readinessScore: readiness,
+            rubricAnalysis: rubric,
+          };
+        }
+        return app;
+      })
+    );
+    addToast("success", "Draft & Rubric Saved", `Composite readiness score updated to ${readiness}%.`);
+  };
+
+  const handleSaveProfile = (updatedStudent: StudentProfile) => {
+    setStudent(updatedStudent);
+    addToast(
+      "success",
+      "Profile Updated",
+      `Recalculated match scores for ${updatedStudent.fullName} across all opportunities.`
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF8F5] text-[#1F2937] flex flex-col font-sans">
+      {/* Top Navigation */}
+      <Navbar
+        activeTab={activeTab}
+        onTabChange={(tab) => setActiveTab(tab)}
+        student={student}
+        onOpenProfile={() => setIsProfileOpen(true)}
+        savedApplicationsCount={applications.length}
+      />
+
+      {/* Main Content Viewport */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {/* TAB 1: DISCOVER & TRANSPARENT MATCH ENGINE */}
+        {activeTab === "discover" && (
+          <section aria-label="Discover Scholarships" className="flex flex-col gap-6 animate-in fade-in duration-200">
+            {/* Hero Banner: Warm White & Crimson accents */}
+            <div className="relative overflow-hidden rounded-3xl border border-[#EDE8E1] bg-white p-6 sm:p-8 shadow-card">
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#F7D2CC] bg-[#FCECE9] px-3.5 py-1 text-xs font-bold text-[#A0282C]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>Explainable Match Technology</span>
+                  </div>
