@@ -98,3 +98,52 @@ graph TD
 
     PIPE --> P1["ApplicationKanban.tsx"]
     LEDG --> L1["FinancialAidLedger.tsx"]
+    PROF --> PR1["ProfileModal.tsx"]
+    COPI --> CO1["EssayCopilot.tsx"]
+
+    MD["lib/mockData.ts"] --> DISC
+    MD --> PIPE
+    MD --> LEDG
+    UT["lib/utils.ts"] --> DISC
+    UT --> PIPE
+    UT --> LEDG
+    UT --> COPI
+
+    TS1["types/scholarship.ts"] -.type contract.-> DISC
+    TS2["types/application.ts"] -.type contract.-> PIPE
+    TS2 -.type contract.-> LEDG
+
+    style A fill:#0f172a,stroke:#38bdf8,color:#f1f5f9
+    style MD fill:#131f37,stroke:#94a3b8,color:#e2e8f0
+    style UT fill:#131f37,stroke:#94a3b8,color:#e2e8f0
+    style TS1 fill:#1e293b,stroke:#94a3b8,color:#e2e8f0
+    style TS2 fill:#1e293b,stroke:#94a3b8,color:#e2e8f0
+```
+
+The app is intentionally flat: there is **no backend, no database, no API layer**. `lib/mockData.ts` acts as the single source of truth for both scholarships and applications, typed against `types/scholarship.ts` and `types/application.ts`, and consumed directly by the feature modules via React state. `lib/utils.ts` centralizes shared logic (formatting, filtering/sorting, match-score math) so no component reimplements its own version.
+
+### 5.2 Component Responsibility Table
+
+| Component | Path | Responsibility |
+|---|---|---|
+| `Navbar` | `src/components/layout/Navbar.tsx` | Global navigation, branding, responsive mobile menu |
+| `FilterBar` | `src/components/discovery/FilterBar.tsx` | Search, category filters, match-score threshold controls |
+| `ScholarshipCard` | `src/components/discovery/ScholarshipCard.tsx` | Compact scholarship summary + match score, grid-responsive |
+| `ScholarshipDetailModal` | `src/components/discovery/ScholarshipDetailModal.tsx` | Full criteria matrix, gap analysis, "Open in Copilot" entry point |
+| `ApplicationKanban` | `src/components/pipeline/ApplicationKanban.tsx` | 5-stage drag-and-track pipeline, milestone checklists, urgency countdowns |
+| `FinancialAidLedger` | `src/components/ledger/FinancialAidLedger.tsx` | Tuition gap math, debt-avoidance simulation over 10 years |
+| `ProfileModal` | `src/components/profile/ProfileModal.tsx` | Editable student profile (GPA, major, hours, first-gen status) that drives match recalculation |
+| `EssayCopilot` | `src/components/copilot/EssayCopilot.tsx` | Draft input, rubric evaluation engine, diagnostic feedback |
+| `Toast` | `src/components/ui/Toast.tsx` | Transient glass-styled feedback (saved, submitted, awarded) |
+
+### 5.3 Folder Structure
+
+```
+grantly/
+├── .gitignore
+├── next.config.mjs
+├── next-env.d.ts
+├── package.json
+├── package-lock.json
+├── postcss.config.mjs
+├── README.md
