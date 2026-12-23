@@ -348,3 +348,53 @@ export default function GrantlyApp() {
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>Explainable Match Technology</span>
                   </div>
+                  <h1 className="mt-3 text-2xl sm:text-3xl font-black text-[#1F2937] tracking-tight leading-tight">
+                    Every Grant Decoded. <span className="text-[#A0282C]">Zero Hidden Criteria.</span>
+                  </h1>
+                  <p className="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed font-medium">
+                    Grantly strips away bureaucratic fog with side-by-side qualification matrices,
+                    proactive deadline reminders, and an integrated application sprint pipeline.
+                  </p>
+                </div>
+
+                {/* Quick Profile Summary Badge */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <div className="rounded-2xl border border-[#EDE8E1] bg-[#FAF8F5] p-4 text-xs shadow-xs">
+                    <div className="flex items-center justify-between gap-4 text-[#6B7280]">
+                      <span className="font-medium">Active Scholar:</span>
+                      <strong className="text-[#1F2937] font-bold">{student.fullName}</strong>
+                    </div>
+                    <div className="mt-2.5 flex items-center gap-2">
+                      <span className="rounded-md bg-[#FCECE9] px-2 py-0.5 text-[#A0282C] font-bold text-[11px] border border-[#F7D2CC]">
+                        GPA {student.gpa.toFixed(2)}
+                      </span>
+                      <span className="rounded-md bg-[#E7F5ED] px-2 py-0.5 text-[#156536] font-bold text-[11px] border border-[#C3E6D1]">
+                        {student.firstGeneration ? "First-Gen" : "Continuing Gen"}
+                      </span>
+                      <span className="rounded-md bg-[#FAF3D8] px-2 py-0.5 text-[#854D0E] font-bold text-[11px] border border-[#F5E6AC]">
+                        {student.financialNeedLevel} Need
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setIsProfileOpen(true)}
+                    className="flex items-center justify-center gap-2 rounded-2xl border border-[#F7D2CC] bg-[#FCECE9] px-4 py-3 text-xs font-bold text-[#A0282C] hover:bg-[#B8282E] hover:text-white transition-all shadow-xs"
+                  >
+                    <SlidersHorizontal className="h-4 w-4" />
+                    <span>Tune Profile</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Filter and Search Bar */}
+            <FilterBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              minMatchScore={minMatchScore}
+              onMinMatchScoreChange={setMinMatchScore}
+              sortBy={sortBy}
+              onSortByChange={setSortBy}
