@@ -248,3 +248,53 @@ Defined and strictly maintained across every surface, modal, card, and navigatio
 
  Opacity & Blur Recipe:
    - Standard Glass Panel:
+       bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]
+   - Elevated Modal / Drawer:
+       bg-slate-900/90 backdrop-blur-2xl border border-white/15 rounded-3xl shadow-[0_16px_48px_rgba(0,0,0,0.45)]
+
+ Single Desaturated Accent:
+   - Desaturated Sky / Cyan: #38bdf8 (sky-400), hover #0ea5e9
+
+ Muted Semantic Colors:
+   - Success / Met: Muted Emerald (#34d399, bg-emerald-500/10, border-emerald-500/20)
+   - Warning / Action Needed: Muted Amber (#fbbf24, bg-amber-500/10, border-amber-500/20)
+   - Deadline Urgent: Muted Rose (#f87171, bg-rose-500/10, border-rose-500/20)
+*/
+```
+
+---
+
+## 8. Creativity & Differentiation
+
+Rather than presenting static scholarship cards, Grantly delivers **The Eligibility Decoder & Live Gap Closer** — the one memorable moment the product is built around:
+- Evaluates student criteria against institutional minimums.
+- Categorizes criteria into **Met** (e.g. GPA 3.84 vs 3.50), **Action Needed** (e.g. 48 vs 50 volunteer hours logged), or **Optional** (e.g. Capstone portfolio).
+- Delivers a concrete **Pro-Tip** on how to close each gap within days to reach the committee's top evaluation tier.
+- Pairs with the **Interactive Profile Tuner**, letting students simulate *"what if I raise my GPA to 3.9?"* or *"what if I log 2 more service hours?"* with instantaneous recalculations.
+
+---
+
+## 9. Getting Started
+
+### Prerequisites
+- Node.js 18+ (tested on Node v24)
+- npm 9+
+
+### Quick Start
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run the development server
+npm run dev
+
+# 3. Open in your browser
+http://localhost:3000
+```
+
+### Production Build Verification
+```bash
+# Verify typecheck and production bundling
+npm run build
+npm start
+```
