@@ -248,3 +248,53 @@ export default function GrantlyApp() {
           spread: 75,
           origin: { y: 0.6 },
           colors: ["#A0282C", "#B8282E", "#FCECE9", "#156536", "#FAF3D8"],
+        });
+      } catch (e) {
+        // fallback
+      }
+      addToast(
+        "success",
+        "Grant Awarded! 🎉",
+        `Congratulations! ${formatCurrency(sch?.amount || 0)} applied to your financial aid ledger.`
+      );
+    } else {
+      addToast("info", "Stage Updated", `${schTitle} transitioned to ${newStage.toUpperCase()}.`);
+    }
+  };
+
+  const handleToggleChecklist = (appId: string, checkId: string) => {
+    setApplications((prev) =>
+      prev.map((app) => {
+        if (app.id === appId) {
+          const updatedChecklist = app.checklist.map((item) =>
+            item.id === checkId ? { ...item, completed: !item.completed } : item
+          );
+          return { ...app, checklist: updatedChecklist };
+        }
+        return app;
+      })
+    );
+  };
+
+  const handleDeleteApplication = (appId: string) => {
+    const app = applications.find((a) => a.id === appId);
+    const sch = app ? rawScholarships.find((s) => s.id === app.scholarshipId) : null;
+    setApplications((prev) => prev.filter((a) => a.id !== appId));
+    addToast("info", "Application Removed", `${sch?.title || "Grant"} removed from Sprint.`);
+  };
+
+  const handleOpenInCopilot = (sch: Scholarship) => {
+    setSelectedCopilotSchId(sch.id);
+    if (!isTracked(sch.id)) {
+      handleToggleTrack(sch);
+    }
+    setIsDetailOpen(false);
+    setActiveTab("copilot");
+  };
+
+  const handleSaveDraft = (
+    appId: string,
+    essay: string,
+    readiness: number,
+    rubric: RubricDimension[]
+  ) => {
