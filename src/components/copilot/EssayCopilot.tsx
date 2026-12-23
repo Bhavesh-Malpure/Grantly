@@ -98,3 +98,53 @@ Receiving the ${currentScholarship?.title || "Fellowship"} will provide essentia
           score: promptScore,
           weight: "30%",
           status: promptScore >= 85 ? "strong" : "adequate",
+          feedback:
+            promptScore >= 85
+              ? "Strong thesis articulation that directly connects your work to the sponsor's core values."
+              : "Clarify your core thesis and explicitly reference the sponsor's mission statement.",
+        },
+        {
+          dimension: "Word Target & Depth",
+          score: lengthScore,
+          weight: "25%",
+          status: lengthScore >= 85 ? "strong" : lengthScore >= 70 ? "adequate" : "needs_work",
+          feedback:
+            wordCount >= minWords && wordCount <= maxWords
+              ? `Optimal length: ${wordCount} words fits comfortably within the ${minWords}–${maxWords} target window.`
+              : `Current length: ${wordCount} words. Target is ${minWords}–${maxWords} words. Expand key examples.`,
+        },
+        {
+          dimension: "Concrete Evidence & Lived Impact",
+          score: technicalScore,
+          weight: "25%",
+          status: technicalScore >= 85 ? "strong" : "adequate",
+          feedback:
+            "Concrete examples and projects cited. Evaluators reward verifiable contributions and specific roles.",
+        },
+        {
+          dimension: "Tone, Voice & Polish",
+          score: visionScore,
+          weight: "20%",
+          status: visionScore >= 85 ? "strong" : "adequate",
+          feedback:
+            "Poised, professional, and authentic voice. Strong conclusion linking scholarship support to long-term goals.",
+        },
+      ];
+
+      const overall = Math.round(
+        promptScore * 0.3 + lengthScore * 0.25 + technicalScore * 0.25 + visionScore * 0.2
+      );
+
+      setRubricResults(newRubric);
+      setReadinessScore(overall);
+      setIsEvaluating(false);
+
+      if (currentApp) {
+        onSaveDraft(currentApp.id, essayContent, overall, newRubric);
+      }
+    }, 600);
+  };
+
+  const handleManualSave = () => {
+    if (currentApp) {
+      onSaveDraft(currentApp.id, essayContent, readinessScore, rubricResults);
